@@ -1,18 +1,20 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Twitter, Mail, Heart } from "lucide-react";
+import { Github, Linkedin, Mail, Heart, Facebook } from "lucide-react";
+import XIcon from "./icons/XIcon";
 
 const socialLinks = [
-  { icon: Github, href: "https://github.com", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-  { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+  { icon: Github, href: "https://github.com/Tanvi183", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/mohammed-sana-ullah-tanvi380949", label: "LinkedIn" },
+  { icon: Facebook, href: "https://www.facebook.com/sana.ullah.437422", label: "Facebook" },
+  { icon: XIcon, href: "https://x.com", label: "X" },
+  { icon: Mail, href: "mailto:mneshat7@gmail.com", label: "Email" },
 ];
 
 const Footer = () => {
   return (
     <footer id="contact" className="py-16 border-t border-border/50">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto text-center">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

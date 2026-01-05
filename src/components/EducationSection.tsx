@@ -5,18 +5,11 @@ import { GraduationCap, Calendar, MapPin } from "lucide-react";
 
 const education = [
   {
-    degree: "Bachelor of Science in Computer Science",
-    institution: "Your University Name",
-    location: "City, Country",
-    duration: "2019 - 2023",
+    degree: "Diploma in Computer Technology",
+    institution: "Feni Polytechnic Institute",
+    location: "Feni, Bangladesh",
+    duration: "2016 - 2021",
     description: "Focused on software engineering, web development, and computer science fundamentals. Participated in various coding competitions and hackathons.",
-  },
-  {
-    degree: "Higher Secondary Certificate (HSC)",
-    institution: "Your College Name",
-    location: "City, Country",
-    duration: "2017 - 2019",
-    description: "Science stream with focus on Mathematics, Physics, and Computer Science.",
   },
 ];
 
@@ -26,13 +19,13 @@ const EducationSection = () => {
 
   return (
     <section id="education" className="py-24 relative">
-      <div className="container mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto"
+          className="max-w-6xl mx-auto"
         >
           <h2 className="section-heading text-center">
             <span className="gradient-text">Education</span>

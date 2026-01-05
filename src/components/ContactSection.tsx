@@ -8,25 +8,25 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "sanaullah@example.com",
-    href: "mailto:sanaullah@example.com",
+    value: "mneshat7@gmail.com",
+    href: "mailto:mneshat7@gmail.com",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+880 1XXX-XXXXXX",
-    href: "tel:+8801XXXXXXXXX",
+    value: "+880 1317475874",
+    href: "tel:+8801317475874",
   },
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "+880 1XXX-XXXXXX",
-    href: "https://wa.me/8801XXXXXXXXX",
+    value: "+880 1837889646",
+    href: "https://wa.me/8801837889646",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Dhaka, Bangladesh",
+    value: "Mirsharai, Chattogram, Bangladesh",
     href: null,
   },
 ];
@@ -37,13 +37,13 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="py-24 relative">
-      <div className="container mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto"
+          className="max-w-6xl mx-auto"
         >
           <h2 className="section-heading text-center">
             Get In <span className="gradient-text">Touch</span>
@@ -113,7 +113,7 @@ const ContactSection = () => {
                   className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-full flex items-center gap-2"
                   asChild
                 >
-                  <a href="mailto:sanaullah@example.com">
+                  <a href="mailto:mneshat7@gmail.com">
                     <Send size={18} />
                     Send Email
                   </a>
@@ -124,7 +124,7 @@ const ContactSection = () => {
                   asChild
                 >
                   <a
-                    href="https://wa.me/8801XXXXXXXXX"
+                    href="https://wa.me/8801837889646"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

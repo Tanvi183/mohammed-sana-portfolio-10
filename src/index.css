@@ -108,4 +108,41 @@
            relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 
            after:bg-primary after:transition-all after:duration-300 hover:after:w-full;
   }
+
+  .skill-icon-hover {
+    @apply transition-all duration-300 hover:scale-110 hover:rotate-3;
+  }
+
+  .project-card-hover {
+    @apply transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20;
+  }
+
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .contact-form-field {
+    @apply transition-all duration-300 focus-within:scale-[1.02];
+  }
+
+  .contact-button {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/25;
+  }
+
+  .scroll-to-top {
+    @apply fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 transition-all duration-300;
+  }
+
+  .scroll-progress-ring {
+    @apply transition-all duration-100 ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }

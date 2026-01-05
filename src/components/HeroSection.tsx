@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Twitter, Facebook, Download } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Facebook, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import XIcon from "./icons/XIcon";
 
 const HeroSection = () => {
   const handleResumeDownload = () => {
@@ -18,7 +19,7 @@ const HeroSection = () => {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] opacity-30 animate-pulse-glow pointer-events-none"
            style={{ background: "var(--gradient-glow)" }} />
 
-      <div className="container mx-auto px-6 py-20">
+      <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
           {/* Text Content */}
           <motion.div
@@ -95,7 +96,7 @@ const HeroSection = () => {
               className="flex items-center justify-center lg:justify-start gap-4"
             >
               <a
-                href="https://github.com"
+                href="https://github.com/Tanvi183"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
@@ -104,7 +105,7 @@ const HeroSection = () => {
                 <Github size={20} />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/mohammed-sana-ullah-tanvi380949"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
@@ -113,16 +114,16 @@ const HeroSection = () => {
                 <Linkedin size={20} />
               </a>
               <a
-                href="https://twitter.com"
+                href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                aria-label="Twitter"
+                aria-label="X (formerly Twitter)"
               >
-                <Twitter size={20} />
+                <XIcon size={20} />
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/sana.ullah.437422"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"

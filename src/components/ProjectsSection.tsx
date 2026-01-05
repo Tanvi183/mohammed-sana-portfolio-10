@@ -4,72 +4,122 @@ import { useRef, useState } from "react";
 import { ExternalLink, Github, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProjectDetailModal, { Project } from "./ProjectDetailModal";
+import learnSphereImage from "@/assets/learnSharp.png";
+import localChefBazaarImage from "@/assets/localShapBaazar.png";
+import appHubioImage from "@/assets/apphubio.png";
 
 const projects: Project[] = [
   {
-    title: "E-Commerce Platform",
+    title: "Learnsphere",
     description:
-      "A modern e-commerce platform built with React and Redux. Features include product filtering, cart management, and secure checkout.",
+      "An online learning platform built with React. It allows users to browse courses by category, view course details, and enroll in courses with a modern, responsive interface.",
     fullDescription:
-      "A fully-featured e-commerce platform that provides a seamless shopping experience. Users can browse products by categories, filter by price and ratings, add items to cart, and complete purchases through a secure checkout process. The admin panel allows for product management, order tracking, and analytics.",
-    tags: ["React", "Redux", "Tailwind CSS", "Stripe"],
-    techStack: ["React", "Redux Toolkit", "Tailwind CSS", "Stripe API", "Node.js", "MongoDB"],
-    image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=600&h=400&fit=crop",
-    github: "https://github.com",
-    demo: "https://example.com",
+      "Learnsphere is a comprehensive online learning platform that provides a seamless educational experience. Users can explore courses through an intuitive interface, filter by categories, view detailed course information including instructor profiles and pricing, and enroll with confirmation modals. The platform features an admin panel for course management and delivers a smooth user experience with interactive animations.",
+    tags: ["React", "TailwindCSS", "Firebase", "DaisyUI"],
+    techStack: [
+      "React", 
+      "TailwindCSS", 
+      "DaisyUI", 
+      "React Router", 
+      "React Icons", 
+      "Lucide React", 
+      "Framer Motion", 
+      "React Spring", 
+      "SweetAlert2", 
+      "React Hot Toast", 
+      "React Toastify", 
+      "Swiper", 
+      "Firebase", 
+      "Axios"
+    ],
+    image: learnSphereImage,
+    github: "https://github.com/Tanvi183/A10-LearnSphere-client",
+    demo: "https://a10-learnsphere.web.app",
     challenges: [
-      "Implementing real-time inventory management to prevent overselling",
-      "Integrating Stripe payment gateway with proper error handling",
-      "Optimizing product search and filtering for large catalogs",
+      "Implementing smooth course filtering and search functionality",
+      "Creating responsive design that works across all device sizes",
+      "Integrating Firebase authentication with proper error handling",
+      "Building interactive UI components with smooth animations",
     ],
     futureImprovements: [
-      "Add wishlist functionality and product recommendations",
-      "Implement a review and rating system with image uploads",
-      "Add multi-currency support and international shipping",
+      "Add video streaming capabilities for course content",
+      "Implement progress tracking and completion certificates",
+      "Add discussion forums and student-instructor communication",
+      "Integrate payment gateway for premium courses",
     ],
   },
   {
-    title: "Task Management App",
+    title: "LocalChefBazaar",
     description:
-      "A collaborative task management application with real-time updates, drag-and-drop functionality, and team workspaces.",
+      "A modern full-stack web platform that connects local home chefs with customers who want fresh, healthy, and affordable home-cooked meals with real-time order tracking.",
     fullDescription:
-      "A powerful task management solution designed for teams. Features include kanban boards with drag-and-drop, real-time collaboration, task assignments, due dates, labels, and project milestones. The app supports multiple workspaces and team member roles.",
-    tags: ["Next.js", "TypeScript", "Socket.io", "MongoDB"],
-    techStack: ["Next.js", "TypeScript", "Socket.io", "MongoDB", "Prisma", "TailwindCSS"],
-    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop",
-    github: "https://github.com",
-    demo: "https://example.com",
+      "LocalChefBazaar is a comprehensive MERN stack food marketplace that empowers home chefs to earn from their kitchen while allowing customers to easily browse, order, and track meals in real time. The platform features role-based authentication with three user types: customers, chefs, and admins. It includes secure payment processing via Stripe, real-time order management, review systems, and comprehensive dashboards for all user roles.",
+    tags: ["MERN Stack", "Stripe", "Firebase", "JWT"],
+    techStack: [
+      "React",
+      "Node.js", 
+      "Express.js", 
+      "MongoDB", 
+      "React Router", 
+      "Axios", 
+      "React Hook Form", 
+      "Firebase Authentication", 
+      "Framer Motion", 
+      "Recharts", 
+      "Stripe", 
+      "TailwindCSS", 
+      "JWT", 
+      "CORS"
+    ],
+    image: localChefBazaarImage,
+    github: "https://github.com/Tanvi183/local-chef-bazaar-client",
+    demo: "https://local-chef-bazaar-3f85a.web.app",
     challenges: [
-      "Implementing real-time synchronization across multiple clients",
-      "Building a performant drag-and-drop system with proper state management",
-      "Handling offline mode and conflict resolution",
+      "Implementing role-based authentication and authorization with JWT",
+      "Building secure payment processing with Stripe integration",
+      "Creating real-time order tracking and status updates",
+      "Designing scalable database schema for multi-role platform",
+      "Implementing comprehensive admin dashboard with statistics",
     ],
     futureImprovements: [
-      "Add Gantt chart view for project timeline visualization",
-      "Implement time tracking and reporting features",
-      "Add integration with popular tools like Slack and GitHub",
+      "Add real-time chat between customers and chefs",
+      "Implement GPS-based delivery tracking",
+      "Add meal recommendation system based on user preferences",
+      "Integrate push notifications for order updates",
+      "Add multi-language support for broader accessibility",
     ],
   },
   {
-    title: "Weather Dashboard",
+    title: "AppHub.io",
     description:
-      "A beautiful weather dashboard with location-based forecasts, interactive maps, and detailed weather analytics.",
+      "A responsive web platform built with React and modern UI stack. It provides users with interactive data displays, sleek UI, and dynamic navigation powered by component-driven architecture.",
     fullDescription:
-      "An intuitive weather application that provides comprehensive weather information. Features include current conditions, hourly and 7-day forecasts, interactive radar maps, severe weather alerts, and air quality index. Users can save multiple locations and receive notifications.",
-    tags: ["React", "OpenWeather API", "Chart.js", "Geolocation"],
-    techStack: ["React", "OpenWeather API", "Chart.js", "Mapbox GL", "PWA", "Geolocation API"],
-    image: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=600&h=400&fit=crop",
-    github: "https://github.com",
-    demo: "https://example.com",
+      "AppHub.io is a comprehensive web platform that showcases modern React development practices with a focus on user experience and performance. The platform features interactive data visualizations, responsive design, and smooth navigation. Built with a component-driven architecture, it demonstrates proficiency in modern frontend technologies and UI/UX design principles.",
+    tags: ["React", "TailwindCSS", "DaisyUI", "Recharts"],
+    techStack: [
+      "React",
+      "TailwindCSS", 
+      "DaisyUI", 
+      "React Router", 
+      "React Icons", 
+      "React Toastify", 
+      "Recharts"
+    ],
+    image: appHubioImage,
+    github: "https://github.com/Tanvi183/AppHub.io",
+    demo: "https://apphubio.netlify.app",
     challenges: [
-      "Handling API rate limits and implementing efficient caching strategies",
-      "Creating responsive charts that work well on all screen sizes",
-      "Implementing accurate geolocation with fallback options",
+      "Creating responsive design that works seamlessly across all devices",
+      "Implementing interactive data visualizations with Recharts",
+      "Building reusable component architecture for scalability",
+      "Optimizing performance for fast loading and smooth interactions",
     ],
     futureImprovements: [
-      "Add historical weather data and trend analysis",
-      "Implement weather-based activity recommendations",
-      "Add widget support for mobile home screens",
+      "Add user authentication and personalized dashboards",
+      "Implement real-time data updates and live charts",
+      "Add dark/light theme toggle functionality",
+      "Integrate API for dynamic data fetching",
+      "Add progressive web app (PWA) capabilities",
     ],
   },
 ];
@@ -81,91 +131,155 @@ const ProjectsSection = () => {
 
   return (
     <>
-      <section id="projects" className="py-24 relative">
-        <div className="container mx-auto px-6">
+      <section id="projects" className="py-24 relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-20" />
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 50 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="section-heading text-center">
+            <motion.h2 
+              className="section-heading text-center"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               Featured <span className="gradient-text">Projects</span>
-            </h2>
+            </motion.h2>
             
-            <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
+            <motion.p 
+              className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
               Some of my recent work and side projects
-            </p>
+            </motion.p>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {projects.map((project, index) => (
                 <motion.div
                   key={project.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                  className="glass-card overflow-hidden group"
+                  initial={{ opacity: 0, y: 50, scale: 0.9 }}
+                  animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                  transition={{ 
+                    duration: 0.6, 
+                    delay: 0.1 + index * 0.15,
+                    type: "spring",
+                    stiffness: 100
+                  }}
+                  whileHover={{ 
+                    y: -10, 
+                    scale: 1.02,
+                    transition: { duration: 0.3 }
+                  }}
+                  className="glass-card overflow-hidden group relative"
                 >
+                  {/* Animated background gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  
                   {/* Project Image */}
                   <div className="relative h-48 overflow-hidden">
-                    <img
+                    <motion.img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="w-full h-full object-cover"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6, ease: "easeOut" }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
                     
-                    {/* Overlay Links */}
-                    <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-background/50 backdrop-blur-sm">
-                      <a
+                    {/* Floating action buttons */}
+                    <motion.div 
+                      className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-background/20 backdrop-blur-sm"
+                      initial={{ scale: 0.8 }}
+                      whileHover={{ scale: 1 }}
+                    >
+                      <motion.a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                        className="p-3 rounded-full bg-background/90 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-lg"
                         aria-label="View GitHub repository"
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        whileTap={{ scale: 0.95 }}
                       >
                         <Github size={20} />
-                      </a>
-                      <a
+                      </motion.a>
+                      <motion.a
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                        className="p-3 rounded-full bg-background/90 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-lg"
                         aria-label="View live demo"
+                        whileHover={{ scale: 1.1, rotate: -5 }}
+                        whileTap={{ scale: 0.95 }}
                       >
                         <ExternalLink size={20} />
-                      </a>
-                    </div>
+                      </motion.a>
+                    </motion.div>
+
+                    {/* Animated corner accent */}
+                    <div className="absolute top-4 right-4 w-8 h-8 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-150" />
                   </div>
 
                   {/* Project Info */}
-                  <div className="p-6">
-                    <h3 className="font-heading font-semibold text-xl mb-3">
+                  <div className="p-6 relative z-10">
+                    <motion.h3 
+                      className="font-heading font-semibold text-xl mb-3 group-hover:text-primary transition-colors duration-300"
+                      layoutId={`title-${project.title}`}
+                    >
                       {project.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
+                    </motion.h3>
+                    <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
                       {project.description}
                     </p>
+                    
+                    {/* Animated tags */}
                     <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span
+                      {project.tags.slice(0, 3).map((tag, tagIndex) => (
+                        <motion.span
                           key={tag}
-                          className="px-2 py-1 text-xs rounded bg-secondary text-muted-foreground"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                          transition={{ delay: 0.3 + index * 0.1 + tagIndex * 0.05 }}
+                          className="px-3 py-1 text-xs rounded-full bg-secondary/50 text-foreground font-medium hover:bg-primary/20 hover:text-primary transition-all duration-300"
                         >
                           {tag}
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full border-primary/50 hover:bg-primary/10 flex items-center gap-2"
-                      onClick={() => setSelectedProject(project)}
+                    
+                    <motion.div
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                     >
-                      <Eye size={16} />
-                      View Details
-                    </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full border-primary/50 hover:bg-primary/10 hover:border-primary hover:shadow-lg flex items-center gap-2 transition-all duration-300"
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        <Eye size={16} />
+                        View Details
+                        <motion.div
+                          className="ml-auto"
+                          animate={{ x: [0, 4, 0] }}
+                          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+                        >
+                          →
+                        </motion.div>
+                      </Button>
+                    </motion.div>
                   </div>
+
+                  {/* Subtle border animation */}
+                  <div className="absolute inset-0 rounded-lg border border-transparent group-hover:border-primary/20 transition-all duration-500" />
                 </motion.div>
               ))}
             </div>
