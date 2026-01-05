@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { Menu, X, Mail } from "lucide-react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { Menu, X, Mail, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,12 +28,20 @@ const navItems = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: ""
   });
   const { toast } = useToast();
+  const { scrollY } = useScroll();
+
+  // Handle scroll effects
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsScrolled(latest > 50);
+  });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -80,46 +88,154 @@ const Navbar = () => {
     }, 500);
   };
 
+  const handleNavClick = (href: string) => {
+    const sectionId = href.replace('#', '');
+    setActiveSection(sectionId);
+    setIsOpen(false);
+  };
+
   return (
     <motion.nav
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? 'bg-background/95 backdrop-blur-xl border-b border-primary/20 shadow-lg shadow-primary/10' 
+          : 'bg-background/80 backdrop-blur-md border-b border-border/50'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <a href="#home" className="block group">
-            <Logo />
-          </a>
+      {/* Animated background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      
+      {/* Floating particles effect */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          className="absolute top-2 left-1/4 w-1 h-1 bg-primary/30 rounded-full"
+          animate={{
+            y: [0, -10, 0],
+            opacity: [0.3, 0.8, 0.3],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute top-3 right-1/3 w-1 h-1 bg-secondary/30 rounded-full"
+          animate={{
+            y: [0, -8, 0],
+            opacity: [0.2, 0.6, 0.2],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1,
+          }}
+        />
+      </div>
 
-          {/* Desktop Navigation - Centered */}
+      <div className="max-w-7xl mx-auto px-6 py-4 relative z-10">
+        <div className="flex items-center justify-between">
+          {/* Logo with enhanced animation */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <a href="#home" className="block group" onClick={() => handleNavClick('#home')}>
+              <Logo />
+            </a>
+          </motion.div>
+
+          {/* Desktop Navigation - Enhanced */}
           <div className="hidden md:flex items-center justify-center flex-1">
-            <div className="flex items-center gap-8">
-              {navItems.map((item) => (
-                <a key={item.name} href={item.href} className="nav-link text-sm font-medium">
-                  {item.name}
-                </a>
+            <motion.div 
+              className="flex items-center gap-2 px-6 py-3 rounded-full bg-secondary/30 backdrop-blur-sm border border-border/30"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3 }}
+            >
+              {navItems.map((item, index) => (
+                <motion.a
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => handleNavClick(item.href)}
+                  className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
+                    activeSection === item.href.replace('#', '')
+                      ? 'text-primary-foreground bg-primary shadow-lg shadow-primary/25'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                  }`}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 + index * 0.1 }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {/* Active indicator */}
+                  {activeSection === item.href.replace('#', '') && (
+                    <motion.div
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-primary/80"
+                      layoutId="activeTab"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                    />
+                  )}
+                  
+                  {/* Hover glow effect */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    whileHover={{ scale: 1.2 }}
+                  />
+                  
+                  <span className="relative z-10">{item.name}</span>
+                </motion.a>
               ))}
-            </div>
+            </motion.div>
           </div>
 
-          {/* Contact Button and Mobile Menu */}
+          {/* Contact Button and Mobile Menu - Enhanced */}
           <div className="flex items-center gap-4">
-            {/* Contact Button - Desktop */}
+            {/* Enhanced Contact Button - Desktop */}
             <Dialog open={isContactOpen} onOpenChange={setIsContactOpen}>
               <DialogTrigger asChild>
                 <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.5 }}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="hidden md:block"
+                  className="hidden md:block relative group"
                 >
                   <Button 
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground hover:text-primary-foreground flex items-center gap-2 shadow-lg hover:shadow-xl transition-all duration-300"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground hover:text-primary-foreground flex items-center gap-2 shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden"
                   >
-                    <Mail size={16} />
-                    Contact
+                    {/* Button background animation */}
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-r from-primary to-primary/80"
+                      animate={{
+                        x: ['-100%', '100%'],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        repeatType: "loop",
+                        ease: "linear",
+                      }}
+                    />
+                    
+                    {/* Sparkle effect */}
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                    >
+                      <Sparkles size={16} className="relative z-10" />
+                    </motion.div>
+                    <span className="relative z-10">Contact</span>
+                    
+                    {/* Glow effect */}
+                    <div className="absolute inset-0 bg-primary/30 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
                   </Button>
                 </motion.div>
               </DialogTrigger>
@@ -212,49 +328,82 @@ const Navbar = () => {
               </DialogContent>
             </Dialog>
 
-            {/* Mobile Menu Button */}
-            <button
-              className="md:hidden text-foreground"
+            {/* Enhanced Mobile Menu Button */}
+            <motion.button
+              className="md:hidden relative p-2 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors duration-300"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+              <motion.div
+                animate={{ rotate: isOpen ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                {isOpen ? <X size={24} /> : <Menu size={24} />}
+              </motion.div>
+              
+              {/* Button glow effect */}
+              <div className="absolute inset-0 rounded-lg bg-primary/20 blur-md opacity-0 hover:opacity-100 transition-opacity duration-300 -z-10" />
+            </motion.button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
+        {/* Enhanced Mobile Navigation */}
+        <motion.div
+          initial={false}
+          animate={{
+            height: isOpen ? "auto" : 0,
+            opacity: isOpen ? 1 : 0,
+          }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+          className="md:hidden overflow-hidden"
+        >
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden mt-4 pb-4"
+            className="pt-4 pb-6 space-y-3"
+            initial={{ y: -20 }}
+            animate={{ y: isOpen ? 0 : -20 }}
+            transition={{ duration: 0.3, delay: isOpen ? 0.1 : 0 }}
           >
-            <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="nav-link text-sm font-medium"
-                  onClick={() => setIsOpen(false)}
+            {/* Mobile navigation links */}
+            {navItems.map((item, index) => (
+              <motion.a
+                key={item.name}
+                href={item.href}
+                onClick={() => handleNavClick(item.href)}
+                className={`block px-4 py-3 text-sm font-medium rounded-lg transition-all duration-300 ${
+                  activeSection === item.href.replace('#', '')
+                    ? 'text-primary bg-primary/10 border-l-4 border-primary'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                }`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: isOpen ? 1 : 0, x: isOpen ? 0 : -20 }}
+                transition={{ delay: isOpen ? 0.1 + index * 0.05 : 0 }}
+                whileHover={{ x: 5 }}
+              >
+                {item.name}
+              </motion.a>
+            ))}
+            
+            {/* Mobile Contact Button */}
+            <Dialog open={isContactOpen} onOpenChange={setIsContactOpen}>
+              <DialogTrigger asChild>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: isOpen ? 1 : 0, y: isOpen ? 0 : 20 }}
+                  transition={{ delay: isOpen ? 0.3 : 0 }}
+                  className="pt-2"
                 >
-                  {item.name}
-                </a>
-              ))}
-              
-              {/* Mobile Contact Button */}
-              <Dialog open={isContactOpen} onOpenChange={setIsContactOpen}>
-                <DialogTrigger asChild>
                   <Button 
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground hover:text-primary-foreground flex items-center gap-2 w-fit shadow-lg hover:shadow-xl transition-all duration-300"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground hover:text-primary-foreground flex items-center gap-2 w-full shadow-lg hover:shadow-xl transition-all duration-300"
                     onClick={() => setIsOpen(false)}
                   >
                     <Mail size={16} />
-                    Contact
+                    Contact Me
                   </Button>
-                </DialogTrigger>
+                </motion.div>
+              </DialogTrigger>
                 <DialogContent className="sm:max-w-[425px]">
                   <DialogHeader>
                     <DialogTitle className="gradient-text">Get In Touch</DialogTitle>
@@ -343,9 +492,8 @@ const Navbar = () => {
                   </form>
                 </DialogContent>
               </Dialog>
-            </div>
           </motion.div>
-        )}
+        </motion.div>
       </div>
     </motion.nav>
   );
