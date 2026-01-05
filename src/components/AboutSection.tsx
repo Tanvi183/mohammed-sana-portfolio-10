@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Palette, Rocket } from "lucide-react";
+import { Code2, Palette, Rocket, Gamepad2, Music, Coffee } from "lucide-react";
 
 const highlights = [
   {
@@ -19,6 +19,12 @@ const highlights = [
     title: "Performance",
     description: "Optimizing for speed and seamless user experience",
   },
+];
+
+const hobbies = [
+  { icon: Gamepad2, name: "Gaming" },
+  { icon: Music, name: "Music" },
+  { icon: Coffee, name: "Coffee" },
 ];
 
 const AboutSection = () => {
@@ -44,16 +50,41 @@ const AboutSection = () => {
           </p>
 
           <div className="glass-card p-8 md:p-12 mb-12">
+            <h3 className="font-heading font-semibold text-xl mb-4 gradient-text">My Programming Journey</h3>
             <p className="text-muted-foreground leading-relaxed text-lg mb-6">
-              I'm a passionate frontend developer with a keen eye for design and a love for 
-              creating seamless digital experiences. With expertise in modern web technologies, 
-              I transform ideas into beautiful, functional websites that users love.
+              My journey into programming started with curiosity about how websites work. What began as 
+              simple HTML experiments quickly evolved into a passion for building interactive web applications. 
+              Over the years, I've honed my skills in frontend development, constantly learning new technologies 
+              and best practices to stay ahead in this ever-evolving field.
             </p>
-            <p className="text-muted-foreground leading-relaxed text-lg">
-              When I'm not coding, you'll find me exploring new technologies, contributing to 
-              open-source projects, or sharing knowledge with the developer community. I believe 
-              in continuous learning and staying updated with the latest trends in web development.
+            
+            <h3 className="font-heading font-semibold text-xl mb-4 gradient-text">What I Love to Do</h3>
+            <p className="text-muted-foreground leading-relaxed text-lg mb-6">
+              I'm passionate about transforming ideas into beautiful, functional websites that users love. 
+              I enjoy working on projects that challenge me creatively and technically – whether it's building 
+              responsive interfaces, implementing smooth animations, or optimizing performance. There's something 
+              incredibly satisfying about solving complex problems with elegant code.
             </p>
+            
+            <h3 className="font-heading font-semibold text-xl mb-4 gradient-text">Beyond Coding</h3>
+            <p className="text-muted-foreground leading-relaxed text-lg mb-4">
+              When I'm not coding, you'll find me exploring new technologies, contributing to open-source 
+              projects, or sharing knowledge with the developer community. I believe in continuous learning 
+              and staying updated with the latest trends in web development.
+            </p>
+            
+            <div className="flex flex-wrap items-center gap-4 mt-6">
+              <span className="text-muted-foreground">My hobbies:</span>
+              {hobbies.map((hobby) => (
+                <span
+                  key={hobby.name}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground text-sm"
+                >
+                  <hobby.icon size={16} className="text-primary" />
+                  {hobby.name}
+                </span>
+              ))}
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
