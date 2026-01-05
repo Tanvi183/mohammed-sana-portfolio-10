@@ -1,8 +1,14 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Twitter } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Twitter, Facebook, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/profile-photo.jpg";
 
 const HeroSection = () => {
+  const handleResumeDownload = () => {
+    // For now, this opens an alert. Replace with actual resume link when ready.
+    window.open("/resume.pdf", "_blank");
+  };
+
   return (
     <section
       id="home"
@@ -43,7 +49,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="text-xl md:text-2xl text-muted-foreground mb-8"
+              className="text-xl md:text-2xl text-muted-foreground mb-4"
             >
               Frontend Developer & UI Enthusiast
             </motion.p>
@@ -58,6 +64,29 @@ const HeroSection = () => {
               with modern technologies and clean code.
             </motion.p>
 
+            {/* Action Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.65 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-6"
+            >
+              <Button
+                onClick={handleResumeDownload}
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-full flex items-center gap-2 font-medium"
+              >
+                <Download size={18} />
+                Download Resume
+              </Button>
+              <Button
+                variant="outline"
+                className="border-primary/50 hover:bg-primary/10 px-6 py-3 rounded-full"
+                asChild
+              >
+                <a href="#contact">Get In Touch</a>
+              </Button>
+            </motion.div>
+
             {/* Social Links */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -70,6 +99,7 @@ const HeroSection = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="GitHub"
               >
                 <Github size={20} />
               </a>
@@ -78,6 +108,7 @@ const HeroSection = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
               </a>
@@ -86,8 +117,18 @@ const HeroSection = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="Twitter"
               >
                 <Twitter size={20} />
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="Facebook"
+              >
+                <Facebook size={20} />
               </a>
             </motion.div>
           </motion.div>
