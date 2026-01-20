@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ExternalLink, Github, Eye } from "lucide-react";
+import { ExternalLink, Github, Eye, Sparkles, Code, Zap, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProjectDetailModal, { Project } from "./ProjectDetailModal";
 import learnSphereImage from "@/assets/learnSharp.png";
@@ -128,161 +127,322 @@ const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50, scale: 0.9 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 15,
+      }
+    },
+  };
 
   return (
     <>
       <section id="projects" className="py-24 relative overflow-hidden">
-        {/* Background decoration */}
+        {/* Enhanced background decorations */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-20" />
+        
+        {/* Animated background orbs */}
+        <motion.div 
+          className="absolute top-20 left-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div 
+          className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.4, 0.7, 0.4],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        />
+        <motion.div 
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-green-500/5 rounded-full blur-3xl"
+          animate={{
+            rotate: [0, 360],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+        
+        {/* Floating particles */}
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 bg-primary/20 rounded-full"
+            style={{
+              left: `${20 + i * 15}%`,
+              top: `${30 + (i % 3) * 20}%`,
+            }}
+            animate={{
+              y: [0, -20, 0],
+              opacity: [0.2, 0.8, 0.2],
+            }}
+            transition={{
+              duration: 3 + i * 0.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.5,
+            }}
+          />
+        ))}
         
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 50 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
           >
-            <motion.h2 
-              className="section-heading text-center"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Featured <span className="gradient-text">Projects</span>
-            </motion.h2>
-            
-            <motion.p 
-              className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              Some of my recent work and side projects
-            </motion.p>
+            {/* Enhanced header section */}
+            <div className="text-center mb-20">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20 mb-8"
+              >
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                >
+                  <Sparkles className="text-primary" size={20} />
+                </motion.div>
+                <span className="text-primary font-semibold text-sm tracking-wide">Featured Work</span>
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <Star className="text-secondary" size={16} />
+                </motion.div>
+              </motion.div>
+              
+              <motion.h2 
+                className="section-heading text-center"
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.3 }}
+              >
+                Featured <span className="gradient-text relative">
+                  Projects
+                  <motion.div
+                    className="absolute -inset-2 bg-gradient-to-r from-primary/20 to-secondary/20 blur-lg rounded-lg"
+                    animate={{
+                      opacity: [0, 0.5, 0],
+                      scale: [0.8, 1.2, 0.8],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
+                </span>
+              </motion.h2>
+              
+              <motion.p 
+                className="text-muted-foreground max-w-3xl mx-auto text-lg leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                Explore my latest projects showcasing modern web development, 
+                innovative solutions, and cutting-edge technologies
+              </motion.p>
+            </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Enhanced projects grid */}
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
               {projects.map((project, index) => (
                 <motion.div
                   key={project.title}
-                  initial={{ opacity: 0, y: 50, scale: 0.9 }}
-                  animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-                  transition={{ 
-                    duration: 0.6, 
-                    delay: 0.1 + index * 0.15,
-                    type: "spring",
-                    stiffness: 100
-                  }}
-                  whileHover={{ 
-                    y: -10, 
-                    scale: 1.02,
-                    transition: { duration: 0.3 }
-                  }}
-                  className="glass-card overflow-hidden group relative"
+                  variants={itemVariants}
+                  onHoverStart={() => setHoveredProject(index)}
+                  onHoverEnd={() => setHoveredProject(null)}
+                  className="group relative"
                 >
-                  {/* Animated background gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  
-                  {/* Project Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <motion.img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.6, ease: "easeOut" }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
+                  {/* Enhanced project card */}
+                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm border border-border/50 hover:border-primary/30 transition-all duration-500">
+                    {/* Card background effects */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     
-                    {/* Floating action buttons */}
-                    <motion.div 
-                      className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-background/20 backdrop-blur-sm"
-                      initial={{ scale: 0.8 }}
-                      whileHover={{ scale: 1 }}
-                    >
-                      <motion.a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-3 rounded-full bg-background/90 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-lg"
-                        aria-label="View GitHub repository"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <Github size={20} />
-                      </motion.a>
-                      <motion.a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-3 rounded-full bg-background/90 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-lg"
-                        aria-label="View live demo"
-                        whileHover={{ scale: 1.1, rotate: -5 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <ExternalLink size={20} />
-                      </motion.a>
-                    </motion.div>
-
                     {/* Animated corner accent */}
-                    <div className="absolute top-4 right-4 w-8 h-8 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-150" />
-                  </div>
-
-                  {/* Project Info */}
-                  <div className="p-6 relative z-10">
-                    <motion.h3 
-                      className="font-heading font-semibold text-xl mb-3 group-hover:text-primary transition-colors duration-300"
-                      layoutId={`title-${project.title}`}
-                    >
-                      {project.title}
-                    </motion.h3>
-                    <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
-                      {project.description}
-                    </p>
-                    
-                    {/* Animated tags */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.slice(0, 3).map((tag, tagIndex) => (
-                        <motion.span
-                          key={tag}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                          transition={{ delay: 0.3 + index * 0.1 + tagIndex * 0.05 }}
-                          className="px-3 py-1 text-xs rounded-full bg-secondary/50 text-foreground font-medium hover:bg-primary/20 hover:text-primary transition-all duration-300"
-                        >
-                          {tag}
-                        </motion.span>
-                      ))}
-                    </div>
-                    
                     <motion.div
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="w-full border-primary/50 hover:bg-primary/10 hover:border-primary hover:shadow-lg flex items-center gap-2 transition-all duration-300"
-                        onClick={() => setSelectedProject(project)}
+                      className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-primary/20 to-transparent rounded-bl-full"
+                      animate={{
+                        scale: hoveredProject === index ? [1, 1.5, 1] : 1,
+                        opacity: hoveredProject === index ? [0.2, 0.6, 0.2] : 0.2,
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    />
+                    
+                    {/* Project image with enhanced effects */}
+                    <div className="relative h-56 overflow-hidden">
+                      <motion.img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.6, ease: "easeOut" }}
+                      />
+                      
+                      {/* Image overlay gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
+                      
+                      {/* Floating action buttons with enhanced animations */}
+                      <motion.div 
+                        className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-background/10 backdrop-blur-sm"
+                        initial={{ scale: 0.8 }}
+                        whileHover={{ scale: 1 }}
                       >
-                        <Eye size={16} />
-                        View Details
-                        <motion.div
-                          className="ml-auto"
-                          animate={{ x: [0, 4, 0] }}
-                          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+                        <motion.a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-4 rounded-full bg-background/90 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-xl"
+                          aria-label="View GitHub repository"
+                          whileHover={{ 
+                            scale: 1.2, 
+                            rotate: 10,
+                            boxShadow: "0 10px 30px rgba(0,0,0,0.3)"
+                          }}
+                          whileTap={{ scale: 0.9 }}
                         >
-                          →
-                        </motion.div>
-                      </Button>
-                    </motion.div>
-                  </div>
+                          <Github size={24} />
+                        </motion.a>
+                        <motion.a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-4 rounded-full bg-background/90 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-xl"
+                          aria-label="View live demo"
+                          whileHover={{ 
+                            scale: 1.2, 
+                            rotate: -10,
+                            boxShadow: "0 10px 30px rgba(0,0,0,0.3)"
+                          }}
+                          whileTap={{ scale: 0.9 }}
+                        >
+                          <ExternalLink size={24} />
+                        </motion.a>
+                      </motion.div>
 
-                  {/* Subtle border animation */}
-                  <div className="absolute inset-0 rounded-lg border border-transparent group-hover:border-primary/20 transition-all duration-500" />
+                      {/* Project number badge */}
+                      <motion.div
+                        className="absolute top-4 left-4 w-12 h-12 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center text-primary-foreground font-bold text-lg shadow-lg"
+                        initial={{ scale: 0, rotate: -180 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ delay: 0.5 + index * 0.1, type: "spring", stiffness: 200 }}
+                      >
+                        {String(index + 1).padStart(2, '0')}
+                      </motion.div>
+                    </div>
+
+                    {/* Enhanced project info */}
+                    <div className="p-8 relative z-10">
+                      <motion.h3 
+                        className="font-heading font-bold text-2xl mb-4 group-hover:text-primary transition-colors duration-300"
+                        layoutId={`title-${project.title}`}
+                      >
+                        {project.title}
+                      </motion.h3>
+                      
+                      <p className="text-muted-foreground mb-6 line-clamp-3 leading-relaxed">
+                        {project.description}
+                      </p>
+                      
+                      {/* Enhanced technology tags */}
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {project.tags.slice(0, 3).map((tag, tagIndex) => (
+                          <motion.span
+                            key={tag}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                            transition={{ delay: 0.6 + index * 0.1 + tagIndex * 0.05 }}
+                            whileHover={{ scale: 1.1, y: -2 }}
+                            className="px-3 py-1.5 text-xs font-semibold rounded-full bg-gradient-to-r from-secondary/50 to-secondary/30 text-foreground hover:from-primary/20 hover:to-primary/10 hover:text-primary transition-all duration-300 cursor-pointer"
+                          >
+                            {tag}
+                          </motion.span>
+                        ))}
+                      </div>
+                      
+                      {/* Enhanced view details button */}
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full border-primary/50 hover:bg-primary/10 hover:border-primary hover:shadow-lg hover:shadow-primary/25 flex items-center gap-3 transition-all duration-300 group/btn"
+                          onClick={() => setSelectedProject(project)}
+                        >
+                          <Eye size={18} />
+                          <span>View Details</span>
+                          <motion.div
+                            className="ml-auto"
+                            animate={{ x: [0, 5, 0] }}
+                            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+                          >
+                            <Zap size={16} className="group-hover/btn:text-primary transition-colors duration-300" />
+                          </motion.div>
+                        </Button>
+                      </motion.div>
+                    </div>
+
+                    {/* Animated border glow */}
+                    <motion.div
+                      className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-primary/30 transition-all duration-500"
+                      animate={{
+                        boxShadow: hoveredProject === index 
+                          ? ["0 0 0 rgba(var(--primary), 0)", "0 0 30px rgba(var(--primary), 0.3)", "0 0 0 rgba(var(--primary), 0)"]
+                          : "0 0 0 rgba(var(--primary), 0)",
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    />
+                  </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>

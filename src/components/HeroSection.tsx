@@ -7,7 +7,7 @@ import XIcon from "./icons/XIcon";
 const HeroSection = () => {
   const handleResumeDownload = () => {
     // For now, this opens an alert. Replace with actual resume link when ready.
-    window.open("/resume.pdf", "_blank");
+    window.open("https://docs.google.com/document/d/1Bh62Ea8zyuNqvN9jI3vJYZ6OBWzezk7a3evNS0eDUiA/edit?usp=drive_link", "_blank");
   };
 
   return (
