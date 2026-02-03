@@ -1,6 +1,6 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X, Mail, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,10 +38,91 @@ const Navbar = () => {
   const { toast } = useToast();
   const { scrollY } = useScroll();
 
-  // Handle scroll effects
+  // Handle scroll effects and fallback section detection
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
+    
+    // Enhanced scroll-based section detection as fallback
+    const sections = navItems.map(item => item.href.replace('#', ''));
+    const navbarHeight = 120; // Account for navbar height
+    const currentScrollPos = latest + navbarHeight;
+    
+    // Find which section we're currently in
+    let activeSection = 'home';
+    
+    for (const sectionId of sections) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const sectionTop = element.offsetTop;
+        const sectionBottom = sectionTop + element.offsetHeight;
+        
+        if (currentScrollPos >= sectionTop && currentScrollPos < sectionBottom) {
+          activeSection = sectionId;
+          break;
+        }
+      }
+    }
+    
+    // Update active section if it changed
+    setActiveSection(prevActive => {
+      if (prevActive !== activeSection) {
+        return activeSection;
+      }
+      return prevActive;
+    });
   });
+
+  // Intersection Observer for active section detection
+  useEffect(() => {
+    const sections = navItems.map(item => item.href.replace('#', ''));
+    
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Use a small delay to ensure proper detection
+          setTimeout(() => {
+            setActiveSection(entry.target.id);
+          }, 50);
+        }
+      });
+    };
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -40% 0px',
+      threshold: 0.3,
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    // Observe all sections
+    sections.forEach((sectionId) => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    // Initial check for active section on mount
+    const checkInitialSection = () => {
+      const scrollPosition = window.scrollY + 150;
+      
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const element = document.getElementById(sections[i]);
+        if (element && element.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+
+    checkInitialSection();
+
+    // Cleanup observer on unmount
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -90,6 +171,19 @@ const Navbar = () => {
 
   const handleNavClick = (href: string) => {
     const sectionId = href.replace('#', '');
+    const element = document.getElementById(sectionId);
+    
+    if (element) {
+      // Smooth scroll to section with offset for navbar
+      const navbarHeight = 80;
+      const elementPosition = element.offsetTop - navbarHeight;
+      
+      window.scrollTo({
+        top: elementPosition,
+        behavior: 'smooth'
+      });
+    }
+    
     setActiveSection(sectionId);
     setIsOpen(false);
   };
