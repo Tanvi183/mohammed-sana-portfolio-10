@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Facebook, Download } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Facebook, Download, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/profile-photo.jpg";
-import XIcon from "./icons/XIcon";
 
 const HeroSection = () => {
   const handleResumeDownload = () => {
@@ -76,14 +75,17 @@ const HeroSection = () => {
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-full flex items-center gap-2 font-medium"
               >
                 <Download size={18} />
-                Download Resume
+                Resume
               </Button>
               <Button
                 variant="outline"
-                className="border-primary/50 hover:bg-primary/10 px-6 py-3 rounded-full"
+                className="group relative overflow-hidden border-primary/40 bg-background/50 hover:border-primary hover:bg-primary/10 hover:text-primary px-6 py-3 rounded-full transition-all duration-500 shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:shadow-[0_0_15px_rgba(0,216,255,0.05)] hover:shadow-[0_0_20px_rgba(0,216,255,0.2)]"
                 asChild
               >
-                <a href="#contact">Get In Touch</a>
+                <a href="#contact" className="flex items-center gap-2">
+                  <span className="font-medium relative z-10">Get In Touch</span>
+                  <ArrowRight size={18} className="relative z-10 group-hover:translate-x-1 transition-transform duration-300 text-primary" />
+                </a>
               </Button>
             </motion.div>
 
@@ -112,15 +114,7 @@ const HeroSection = () => {
               >
                 <Linkedin size={20} />
               </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                aria-label="X (formerly Twitter)"
-              >
-                <XIcon size={20} />
-              </a>
+
               <a
                 href="https://www.facebook.com/sana.ullah.437422"
                 target="_blank"
@@ -142,7 +136,7 @@ const HeroSection = () => {
           >
             <div className="relative">
               <div className="absolute inset-0 rounded-full glow-effect animate-pulse-glow" />
-              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/30 animate-float">
+              <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-primary/30 animate-float">
                 <img
                   src={profilePhoto}
                   alt="Mohammed Sana Ullah"

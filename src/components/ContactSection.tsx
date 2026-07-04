@@ -1,139 +1,211 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Mail, Phone, MessageCircle, MapPin, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useRef, useState } from "react";
+import { Mail, Phone, MessageCircle, MapPin, Send, Github, Linkedin, Twitter } from "lucide-react";
+import { toast } from "sonner";
 
 const contactInfo = [
   {
     icon: Mail,
-    label: "Email",
+    label: "EMAIL",
     value: "mneshat7@gmail.com",
     href: "mailto:mneshat7@gmail.com",
   },
   {
     icon: Phone,
-    label: "Phone",
+    label: "PHONE",
     value: "+880 1317475874",
     href: "tel:+8801317475874",
   },
   {
     icon: MessageCircle,
-    label: "WhatsApp",
+    label: "WHATSAPP",
     value: "+880 1837889646",
     href: "https://wa.me/8801837889646",
   },
   {
     icon: MapPin,
-    label: "Location",
+    label: "LOCATION",
     value: "Mirsharai, Chattogram, Bangladesh",
     href: null,
   },
 ];
 
+const socialLinks = [
+  { icon: Github, href: "https://github.com/Tanvi183" },
+  { icon: Linkedin, href: "https://linkedin.com" },
+  { icon: Twitter, href: "https://twitter.com" },
+];
+
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value;
+
+    if (!name || !email || !message) {
+      toast.error("Please fill out all fields.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    // Simulate network request
+    setTimeout(() => {
+      toast.success("Message sent successfully! I will get back to you soon.");
+      form.reset();
+      setIsSubmitting(false);
+    }, 1000);
+  };
 
   return (
-    <section id="contact" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="contact" className="py-24 relative overflow-hidden bg-background">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="max-w-6xl mx-auto"
         >
-          <h2 className="section-heading text-center">
-            Get In <span className="gradient-text">Touch</span>
-          </h2>
+          {/* Top Divider / Labels */}
+          <div className="flex items-center mb-10">
+            <div className="relative">
+              <span className="text-primary text-xs tracking-[0.2em] font-mono uppercase">
+                GET IN TOUCH
+              </span>
+              <div className="absolute -bottom-3 left-0 h-[2px] w-10 bg-primary"></div>
+            </div>
+            <div className="flex-1 h-[1px] bg-border/30 mx-6"></div>
+            <span className="text-muted-foreground text-xs tracking-[0.2em] font-mono uppercase">
+              06 / CONTACT
+            </span>
+          </div>
           
-          <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-            Have a project in mind or want to discuss opportunities? I'd love to hear from you!
-          </p>
+          {/* Header */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-6">
+            <h2 className="text-4xl md:text-5xl font-bold font-heading text-foreground">
+              Contact <span className="text-primary">Me</span>
+            </h2>
+            <p className="text-muted-foreground text-sm max-w-sm text-left md:text-right leading-relaxed">
+              Open to full-time roles, freelance contracts, and interesting collaborations.
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Contact Info Cards */}
-            <div className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={info.label}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                >
-                  {info.href ? (
-                    <a
-                      href={info.href}
-                      target={info.href.startsWith("http") ? "_blank" : undefined}
-                      rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="glass-card p-5 flex items-center gap-4 group hover:border-primary/50 transition-colors duration-300"
-                    >
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
-                        <info.icon className="text-primary" size={22} />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">{info.label}</p>
-                        <p className="font-medium text-foreground">{info.value}</p>
-                      </div>
-                    </a>
-                  ) : (
-                    <div className="glass-card p-5 flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                        <info.icon className="text-primary" size={22} />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">{info.label}</p>
-                        <p className="font-medium text-foreground">{info.value}</p>
-                      </div>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            
+            {/* Form Column (Spans 3 cols) */}
+            <div className="lg:col-span-3">
+              <div className="p-6 md:p-8 rounded-2xl border border-border/30 bg-card/20 backdrop-blur-sm shadow-sm flex flex-col">
+                <form className="flex flex-col space-y-6" onSubmit={handleSubmit}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] md:text-xs font-mono font-medium tracking-[0.1em] text-muted-foreground uppercase">
+                        NAME
+                      </label>
+                      <input 
+                        type="text" 
+                        name="name"
+                        placeholder="Your name" 
+                        className="w-full bg-secondary/10 border border-border/20 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-primary/50 focus:bg-secondary/30 transition-all text-foreground"
+                      />
                     </div>
-                  )}
-                </motion.div>
-              ))}
+                    <div className="space-y-2">
+                      <label className="text-[10px] md:text-xs font-mono font-medium tracking-[0.1em] text-muted-foreground uppercase">
+                        EMAIL
+                      </label>
+                      <input 
+                        type="email"
+                        name="email" 
+                        placeholder="your@email.com" 
+                        className="w-full bg-secondary/10 border border-border/20 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-primary/50 focus:bg-secondary/30 transition-all text-foreground"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2 flex flex-col">
+                    <label className="text-[10px] md:text-xs font-mono font-medium tracking-[0.1em] text-muted-foreground uppercase">
+                      MESSAGE
+                    </label>
+                    <textarea 
+                      name="message"
+                      placeholder="Tell me about your project..." 
+                      className="w-full min-h-[150px] bg-secondary/10 border border-border/20 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-primary/50 focus:bg-secondary/30 transition-all text-foreground resize-none"
+                    ></textarea>
+                  </div>
+
+                  <button 
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full bg-primary hover:bg-primary/90 disabled:opacity-70 disabled:cursor-not-allowed text-primary-foreground font-semibold py-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <span className="text-xs tracking-[0.15em] font-mono uppercase">
+                      {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
+                    </span>
+                    {!isSubmitting && <Send size={16} />}
+                  </button>
+                </form>
+              </div>
             </div>
 
-            {/* Quick Contact CTA */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="glass-card p-8 flex flex-col justify-center"
-            >
-              <h3 className="font-heading font-semibold text-2xl mb-4">
-                Let's Work Together
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                I'm currently available for freelance work and full-time positions. 
-                If you have a project that you want to get started, think you need my 
-                help with something, or just want to say hi, feel free to reach out!
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Button
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-full flex items-center gap-2"
-                  asChild
-                >
-                  <a href="mailto:mneshat7@gmail.com">
-                    <Send size={18} />
-                    Send Email
-                  </a>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-primary/50 hover:bg-primary/10 px-6 py-3 rounded-full flex items-center gap-2"
-                  asChild
-                >
-                  <a
-                    href="https://wa.me/8801837889646"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <MessageCircle size={18} />
-                    WhatsApp
-                  </a>
-                </Button>
+            {/* Info & Social Column (Spans 2 cols) */}
+            <div className="lg:col-span-2 flex flex-col gap-4">
+              
+              {/* Contact Info Card */}
+              <div className="p-4 md:p-5 rounded-2xl border border-border/30 bg-card/20 backdrop-blur-sm shadow-sm flex-grow">
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4 font-heading">Contact Info</h3>
+                <div className="space-y-0.5">
+                  {contactInfo.map((info, index) => (
+                    <div key={index} className="flex items-center gap-4 px-3 py-1.5 -mx-3 rounded-2xl hover:bg-secondary/30 transition-all duration-300 group">
+                      <div className="p-2.5 rounded-xl bg-secondary/30 border border-border/20 shrink-0 group-hover:border-primary/40 group-hover:bg-primary/10 transition-all duration-300">
+                        <info.icon className="text-muted-foreground group-hover:text-primary transition-colors" size={18} />
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-mono font-medium tracking-[0.15em] text-muted-foreground uppercase mb-0.5">
+                          {info.label}
+                        </p>
+                        {info.href ? (
+                          <a href={info.href} className="text-sm font-medium text-foreground hover:text-primary transition-colors block truncate max-w-[200px] md:max-w-xs">
+                            {info.value}
+                          </a>
+                        ) : (
+                          <p className="text-sm font-medium text-foreground">
+                            {info.value}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </motion.div>
+
+              {/* Social Links Card */}
+              <div className="p-4 md:p-5 rounded-2xl border border-border/30 bg-card/20 backdrop-blur-sm shadow-sm">
+                <p className="text-[10px] md:text-xs font-mono font-medium tracking-[0.15em] text-muted-foreground uppercase mb-3">
+                  FIND ME ON
+                </p>
+                <div className="flex gap-4">
+                  {socialLinks.map((social, index) => (
+                    <a 
+                      key={index} 
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 rounded-xl bg-secondary/30 border border-border/20 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 group"
+                    >
+                      <social.icon className="text-muted-foreground group-hover:text-primary transition-colors" size={16} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+            </div>
+
           </div>
         </motion.div>
       </div>
