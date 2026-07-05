@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Facebook, Download, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TypeAnimation } from "react-type-animation";
 import profilePhoto from "@/assets/profile-photo.jpg";
 
 const HeroSection = () => {
@@ -15,7 +16,7 @@ const HeroSection = () => {
     >
       {/* Background glow effect */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] opacity-30 animate-pulse-glow pointer-events-none"
-           style={{ background: "var(--gradient-glow)" }} />
+        style={{ background: "var(--gradient-glow)" }} />
 
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
@@ -34,7 +35,7 @@ const HeroSection = () => {
             >
               Hello, I'm
             </motion.p>
-            
+
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -43,24 +44,36 @@ const HeroSection = () => {
             >
               Mohammed <span className="gradient-text">Sana Ullah</span>
             </motion.h1>
-            
-            <motion.p
+
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="text-xl md:text-2xl text-muted-foreground mb-4"
+              className="text-xl md:text-2xl text-muted-foreground mb-4 min-h-[3rem]"
             >
-              Frontend Developer & UI Enthusiast
-            </motion.p>
-            
+              <TypeAnimation
+                sequence={[
+                  'Full Stack Developer',
+                  1000,
+                  'AI Enthusiast',
+                  1000,
+                  'React & Next.js Specialist',
+                  1000,
+                ]}
+                wrapper="span"
+                speed={50}
+                className="inline-block"
+                repeat={Infinity}
+              />
+            </motion.div>
+
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
               className="text-muted-foreground max-w-lg mx-auto lg:mx-0 mb-8"
             >
-              Crafting beautiful, responsive, and user-friendly web experiences
-              with modern technologies and clean code.
+              Architecting scalable, high-performance web applications that blend cutting-edge technology with seamless user experiences.
             </motion.p>
 
             {/* Action Buttons */}
